@@ -224,7 +224,7 @@ struct Provider : implements<Provider, IThumbnailProvider, IInitializeWithStream
             windowClass.lpszClassName = L"VitalSkib.OfficeDocumentPreview.1";
             if (!RegisterClassW(&windowClass) && GetLastError() != ERROR_CLASS_ALREADY_EXISTS)
                 throw_last_error();
-            check_bool(CreateWindowExW(0, windowClass.lpszClassName, L"Office document preview",
+            check_bool(CreateWindowExW(WS_EX_NOPARENTNOTIFY, windowClass.lpszClassName, L"Office document preview",
                 WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | WS_TABSTOP,
                 area.left, area.top, (std::max)(0L, area.right - area.left),
                 (std::max)(0L, area.bottom - area.top), parent, nullptr, module, this) != nullptr);
